@@ -343,6 +343,7 @@ function applyShot() {
     fx.chargeBurst(430, 500, '#ff9a3d');
   } else if (shot === 'ko') {
     g.mode = 'roundEnd';
+    g.round = 2;
     g.banner = 'K.O.!';
     g.bannerSub = 'KIRA takes round 2 — 2 : 1';
     g.p1.roundsWon = 2; g.p2.roundsWon = 1;
