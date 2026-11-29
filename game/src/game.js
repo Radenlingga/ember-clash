@@ -54,10 +54,14 @@ function announce(text) {
 }
 
 function resetRound() {
+  const wins1 = g.p1.roundsWon;
+  const wins2 = g.p2.roundsWon;
   const keepMeter1 = g.p1.meter;
   const keepMeter2 = g.p2.meter;
   g.p1 = makeFighter('kira', 'p1', 420);
   g.p2 = makeFighter('bram', 'p2', 860);
+  g.p1.roundsWon = wins1;
+  g.p2.roundsWon = wins2;
   g.p1.meter = keepMeter1;
   g.p2.meter = keepMeter2;
   g.p1.shownHp = g.p1.maxHp;
@@ -256,6 +260,7 @@ function render() {
   drawStage(ctx, g.time);
   if (g.mode === 'menu') {
     drawMenu(ctx, g, g.time, hoverName(MENU_BUTTONS));
+    fx.draw(ctx);
   } else if (g.mode === 'howto') {
     drawHowTo(ctx, hoverName(HOWTO_BUTTONS));
   } else {
